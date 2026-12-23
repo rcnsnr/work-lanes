@@ -8,9 +8,11 @@ See the latest verified result and next action for your Codex work at a glance, 
 
 ## A lane at a glance
 
-![Fictional Work Lanes board showing four project rows, status, evidence, next actions and a decision](assets/work-lanes-preview.png)
+![Fictional Work Lanes board showing six project rows, statuses, session links, evidence, next actions and decisions](assets/work-lanes-preview.png)
 
 *Illustrative preview — fictional data*
+
+[Download the interactive demo (fictional)](examples/board-preview.html) using GitHub’s “Download raw file” control, then open the HTML file in a browser. Its session links open example panels within the file.
 
 Fictional example:
 

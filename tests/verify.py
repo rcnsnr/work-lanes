@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline checks of the distributed template and fictional first path."""
 from pathlib import Path
+from html.parser import HTMLParser
 import re
 import sys
 
@@ -64,6 +65,33 @@ for phrase in ('Who it is for', 'not a Codex UI', 'Fictional example', 'https://
         errors.append(f'README: missing {phrase}')
 if (root / '.github/FUNDING.yml').read_text() != 'github: rcnsnr\n':
     errors.append('funding: unexpected sponsor configuration')
+class PreviewParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+        self.details = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.add(attrs['id'])
+        if tag == 'a':
+            self.links.append(attrs.get('href', ''))
+        if tag == 'details':
+            self.details += 1
+        if tag in ('script', 'iframe') or (tag == 'link' and attrs.get('href')):
+            errors.append('interactive preview: unexpected external-capable resource')
+
+preview = PreviewParser()
+preview.feed((root / 'examples/board-preview.html').read_text())
+if preview.details != 6 or not preview.links:
+    errors.append('interactive preview: expected six expandable lanes and links')
+for link in preview.links:
+    if not link.startswith('#') or link[1:] not in preview.ids:
+        errors.append('interactive preview: invalid or nonlocal link')
+if not (root / 'assets/work-lanes-preview.png').is_file():
+    errors.append('README preview image missing')
 demo = (root / 'examples/demo.md').read_text().splitlines()
 rows = [line for line in demo if line.startswith('| Sample guide |')]
 if len(rows) != 1 or len(rows[0].split('|')) != 7:
