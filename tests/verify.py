@@ -33,15 +33,27 @@ rehearsal = (root / 'examples/rehearsal.md').read_text().lower()
 for phrase in ('offline / unverified', 'stale', 'duplicate', 'sent', 'started', 'local commit', 'pushed', 'tests passed', 'accepted', 'parked', 'readback', 'cursor'):
     if phrase not in rehearsal:
         errors.append(f'rehearsal: missing {phrase}')
+setup = (root / 'docs/setup-prompt.md').read_text().lower()
+blocks = re.findall(r'```text\n(.*?)```', setup, re.S)
+if len(blocks) != 1:
+    errors.append('bootstrap: expected exactly one copyable text block')
+else:
+    prompt = blocks[0]
+    for phrase in ('responding in my language', 'private board', 'explicitly selected project', 'coordinator/executor', 'read-only', 'successful live access rehearsal', 'every 5 minutes', 'supported frequency', 'do not create duplicates', 'public repository', 'read it back', 'cursor', 'conflict', 'duplicate', 'stale', 'parked', 'do not request credentials', 'do not say it is running', 'disable the matching automation', 'next check', 'does not start a new codex task', 'separate checker'):
+        if phrase not in prompt:
+            errors.append(f'bootstrap: missing {phrase}')
+    for phrase in ('do not create or enable a schedule', 'wait for my confirmation before placing'):
+        if phrase in prompt:
+            errors.append(f'bootstrap: obsolete restriction {phrase}')
 monitoring = (root / 'docs/scheduled-monitoring.md').read_text().lower()
-for phrase in ('live read-only rehearsal', 'desired frequency', 'permitted', 'offline', 'last verified evidence', 'meaningful verified change', 'conflict', 'read it back', 'cursor', 'stop checking', 'do not create or enable a schedule', 'real decision or blocker'):
+for phrase in ('not a second required prompt', 'live read-only rehearsal', 'read back', 'manually', 'last verified result'):
     if phrase not in monitoring:
-        errors.append(f'scheduled monitoring: missing {phrase}')
-for guide in ('README.md', 'docs/hizli-baslangic.md'):
-    if 'scheduled-monitoring.md' not in (root / guide).read_text():
-        errors.append(f'{guide}: missing scheduled monitoring link')
+        errors.append(f'advanced monitoring: missing {phrase}')
+for guide in ('README.md', 'docs/hizli-baslangic.md', 'docs/apply-with-dot.md'):
+    if 'setup-prompt.md' not in (root / guide).read_text():
+        errors.append(f'{guide}: missing bootstrap link')
 guide = (root / 'docs/apply-with-dot.md').read_text().lower()
-for phrase in ('use this template', 'download zip', 'docs/board.md', 'docs/contract.md', 'docs/roles.md', 'docs/setup-prompt.md', 'docs/scheduled-monitoring.md', 'read-only', 'salt okunur', 'offline', 'fictional', 'kurgusal'):
+for phrase in ('use this template', 'download zip', 'read-only', 'salt okunur', 'fictional', 'kurgusal', 'five minutes', 'beş dakika'):
     if phrase not in guide:
         errors.append(f'dot guide: missing {phrase}')
 if 'docs/apply-with-dot.md' not in (root / 'README.md').read_text():

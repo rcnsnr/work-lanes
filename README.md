@@ -18,15 +18,13 @@ Coordinator: monitoring · Executor: parked · [Fictional evidence](examples/evi
 
 ## Who it is for
 
-For people who want a concise, evidence-based view of their own Codex sessions and choose how to coordinate them through their Dot. Work Lanes is not a Codex UI and does not automatically install a Dot, create a Space, grant access, or start a schedule. It is an independent open-source method, not an official OpenAI product. Built by rcnsnr.
+For people who want a concise, evidence-based view of their own Codex sessions and choose how to coordinate them through their Dot. Work Lanes is not a Codex UI. The repository does not install a Dot or run setup by itself; your authorized Dot can create a private board and schedule using supported tools. It is an independent open-source method, not an official OpenAI product. Built by rcnsnr.
 
 ## Start here
 
-1. Use this template to create a **private** repository in your own account, or copy these files into your own private workspace. Review who can access it before adding real information.
-2. Copy [the empty board](docs/board.md) into a Space/Page you control, or use it as a local document. If you have permitted Dot/Space access, ask your Dot to create your first empty private board in your own Space; otherwise copy it manually. The repository creates no Space.
-3. Read [the setup prompt](docs/setup-prompt.md), select your own coordinator and executor session links, and paste the prompt into your Dot. Supply only links you intend to share. If a connector cannot read a session, use the manual evidence route in the prompt.
-4. Ask for a **read-only check of only those first two sessions**. Review the evidence and confirm the first lane before copying it to your board. The check starts no work.
-5. After confirming the first lane, use the optional [scheduled monitoring prompt](docs/scheduled-monitoring.md) for a live read-only check and, if successful, choose your own frequency and set it up in your account. This repository installs nothing.
+1. Copy the single [bootstrap prompt](docs/setup-prompt.md) into your Dot. Provide only the project and coordinator/executor session links you choose, either with the prompt or when asked.
+2. With your authorization and supported tools, Dot creates or reuses your private board, checks only those sessions, verifies its first lane, and, after a successful live rehearsal, creates or reuses scheduled read-only monitoring. The default is five minutes when supported.
+3. Review the reported board, evidence, schedule and stop method. If access or tooling is missing, follow the manual fallback. A private copy of the repository is optional; the public files are reference material, not a place for your data.
 
 [Board contract](docs/contract.md) · [Role snippets](docs/roles.md) · [Fictional demo](examples/demo.md) · [Rehearsal](examples/rehearsal.md)
 

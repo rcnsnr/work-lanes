@@ -1,6 +1,6 @@
 # Synthetic first-path rehearsal
 
-This is a worked example, not a real installation or third-party trial. Imagine a person copies the empty board and supplies two fictional session references to the setup prompt. Both references are represented only by the local [fictional evidence](evidence.md). The coordinator is monitoring; the executor is parked. The checker reads that evidence and the person confirms the proposed [demo row](demo.md). The row is then copied to the imagined board and read back. No external service is contacted.
+This is a synthetic worked example, not a live installation or third-party trial. Imagine a user pastes the single bootstrap prompt and selects two fictional sessions represented by [fictional evidence](evidence.md). The imaginary Dot reuses or creates a private board, reads the sources, writes the [demo row](demo.md), and reads it back. After a successful imagined live rehearsal, it creates a fictional five-minute schedule and reads back its enabled state. No real account, service, board, or automation is contacted or created.
 
 Apply the contract to these hypothetical observations:
 
