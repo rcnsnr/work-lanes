@@ -40,6 +40,12 @@ for phrase in ('live read-only rehearsal', 'desired frequency', 'permitted', 'of
 for guide in ('README.md', 'docs/hizli-baslangic.md'):
     if 'scheduled-monitoring.md' not in (root / guide).read_text():
         errors.append(f'{guide}: missing scheduled monitoring link')
+guide = (root / 'docs/apply-with-dot.md').read_text().lower()
+for phrase in ('use this template', 'download zip', 'docs/board.md', 'docs/contract.md', 'docs/roles.md', 'docs/setup-prompt.md', 'docs/scheduled-monitoring.md', 'read-only', 'salt okunur', 'offline', 'fictional', 'kurgusal'):
+    if phrase not in guide:
+        errors.append(f'dot guide: missing {phrase}')
+if 'docs/apply-with-dot.md' not in (root / 'README.md').read_text():
+    errors.append('README.md: missing Dot guide link')
 demo = (root / 'examples/demo.md').read_text().splitlines()
 rows = [line for line in demo if line.startswith('| Sample guide |')]
 if len(rows) != 1 or len(rows[0].split('|')) != 7:

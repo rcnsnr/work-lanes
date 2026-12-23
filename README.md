@@ -10,7 +10,7 @@ A small, evidence-first board for coordinating your own Codex sessions with your
 4. Ask for a **read-only check of only those first two sessions**. Review the evidence and confirm the first lane before copying it to your board. The check starts no work.
 5. After confirming the first lane, use the optional [scheduled monitoring prompt](docs/scheduled-monitoring.md) for a live read-only check and, if successful, choose your own frequency and set it up in your account. This repository installs nothing.
 
-[Turkish quick start](docs/hizli-baslangic.md) · [Board contract](docs/contract.md) · [Role snippets](docs/roles.md) · [Fictional demo](examples/demo.md) · [Rehearsal](examples/rehearsal.md)
+[Apply with your Dot / Dots ile uygulama](docs/apply-with-dot.md) · [Turkish quick start](docs/hizli-baslangic.md) · [Board contract](docs/contract.md) · [Role snippets](docs/roles.md) · [Fictional demo](examples/demo.md) · [Rehearsal](examples/rehearsal.md)
 
 ## Verify locally
 
