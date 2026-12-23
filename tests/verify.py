@@ -33,6 +33,13 @@ rehearsal = (root / 'examples/rehearsal.md').read_text().lower()
 for phrase in ('offline / unverified', 'stale', 'duplicate', 'sent', 'started', 'local commit', 'pushed', 'tests passed', 'accepted', 'parked', 'readback', 'cursor'):
     if phrase not in rehearsal:
         errors.append(f'rehearsal: missing {phrase}')
+monitoring = (root / 'docs/scheduled-monitoring.md').read_text().lower()
+for phrase in ('live read-only rehearsal', 'desired frequency', 'permitted', 'offline', 'last verified evidence', 'meaningful verified change', 'conflict', 'read it back', 'cursor', 'stop checking', 'do not create or enable a schedule', 'real decision or blocker'):
+    if phrase not in monitoring:
+        errors.append(f'scheduled monitoring: missing {phrase}')
+for guide in ('README.md', 'docs/hizli-baslangic.md'):
+    if 'scheduled-monitoring.md' not in (root / guide).read_text():
+        errors.append(f'{guide}: missing scheduled monitoring link')
 demo = (root / 'examples/demo.md').read_text().splitlines()
 rows = [line for line in demo if line.startswith('| Sample guide |')]
 if len(rows) != 1 or len(rows[0].split('|')) != 7:
