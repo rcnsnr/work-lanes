@@ -46,6 +46,12 @@ for phrase in ('use this template', 'download zip', 'docs/board.md', 'docs/contr
         errors.append(f'dot guide: missing {phrase}')
 if 'docs/apply-with-dot.md' not in (root / 'README.md').read_text():
     errors.append('README.md: missing Dot guide link')
+readme = (root / 'README.md').read_text()
+for phrase in ('Who it is for', 'not a Codex UI', 'Fictional example', 'https://github.com/sponsors/rcnsnr'):
+    if phrase not in readme:
+        errors.append(f'README: missing {phrase}')
+if (root / '.github/FUNDING.yml').read_text() != 'github: rcnsnr\n':
+    errors.append('funding: unexpected sponsor configuration')
 demo = (root / 'examples/demo.md').read_text().splitlines()
 rows = [line for line in demo if line.startswith('| Sample guide |')]
 if len(rows) != 1 or len(rows[0].split('|')) != 7:
