@@ -71,6 +71,8 @@ class PreviewParser(HTMLParser):
         self.ids = set()
         self.links = []
         self.details = 0
+        self.current_lane = None
+        self.lane_links = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -78,15 +80,30 @@ class PreviewParser(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'a':
             self.links.append(attrs.get('href', ''))
+            if self.current_lane:
+                self.lane_links[self.current_lane].append(attrs.get('href', ''))
         if tag == 'details':
             self.details += 1
+            self.current_lane = attrs.get('data-lane')
+            if not self.current_lane or self.current_lane in self.lane_links:
+                errors.append('interactive preview: missing or duplicate lane identity')
+            else:
+                self.lane_links[self.current_lane] = []
         if tag in ('script', 'iframe') or (tag == 'link' and attrs.get('href')):
             errors.append('interactive preview: unexpected external-capable resource')
+
+    def handle_endtag(self, tag):
+        if tag == 'details':
+            self.current_lane = None
 
 preview = PreviewParser()
 preview.feed((root / 'examples/board-preview.html').read_text())
 if preview.details != 6 or not preview.links:
     errors.append('interactive preview: expected six expandable lanes and links')
+for lane, links in preview.lane_links.items():
+    expected = {f'#{lane}-{kind}' for kind in ('coordinator', 'executor', 'evidence')}
+    if not expected.issubset(links) or any(link not in expected for link in links):
+        errors.append(f'interactive preview: inconsistent links for {lane}')
 for link in preview.links:
     if not link.startswith('#') or link[1:] not in preview.ids:
         errors.append('interactive preview: invalid or nonlocal link')
