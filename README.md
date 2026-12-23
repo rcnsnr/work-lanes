@@ -8,6 +8,10 @@ See the latest verified result and next action for your Codex work at a glance, 
 
 ## A lane at a glance
 
+![Fictional Work Lanes board showing four project rows, status, evidence, next actions and a decision](assets/work-lanes-preview.png)
+
+*Illustrative preview — fictional data*
+
 Fictional example:
 
 | Lane | Status | Latest verified result | Next action · owner | Human needed |
