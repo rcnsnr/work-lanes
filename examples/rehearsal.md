@@ -17,3 +17,16 @@ Apply the contract to these hypothetical observations:
 | Conflicting edit or failed readback | Reread/reconcile; do not advance cursor. |
 
 The proposed lane has one result, one next action and owner, a human request, and a single detail line linking directly to evidence. No live connector, board, platform approval, or scheduled check is tested here.
+
+## Fictional handoff cases
+
+These are synthetic expectations, not a live Dot runtime test. A fictional coordinator source A directly records a user-approved handoff to source B for the same project and role.
+
+| Observation | Expected result |
+| --- | --- |
+| Verified handoff | Read B; replace the active pointer in the same lane and schedule, read both back, then advance cursor. |
+| Successor inaccessible | Mark pending / unverified; retain A as historical evidence, not current. |
+| Wrong project or role | Reject successor; keep handoff pending. |
+| Delayed old-source event | Do not overwrite B's verified result. |
+| Duplicate event | No change or duplicate schedule. |
+| Readback failure | Do not advance cursor; reread and reconcile board and schedule. |

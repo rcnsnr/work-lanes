@@ -32,7 +32,7 @@ For people who want a concise, evidence-based view of their own Codex sessions a
 2. With your authorization and supported tools, Dot creates or reuses your private board, checks only those sessions, verifies its first lane, and, after a successful live rehearsal, creates or reuses scheduled read-only monitoring. The default is five minutes when supported.
 3. Review the reported board, evidence, schedule and stop method. If access or tooling is missing, follow the manual fallback. A private copy of the repository is optional; the public files are reference material, not a place for your data.
 
-[Board contract](docs/contract.md) · [Role snippets](docs/roles.md) · [Fictional demo](examples/demo.md) · [Rehearsal](examples/rehearsal.md)
+[Session handoff for existing users](docs/scheduled-monitoring.md#existing-users-copy-for-a-handoff) · [Board contract](docs/contract.md) · [Role snippets](docs/roles.md) · [Fictional demo](examples/demo.md) · [Rehearsal](examples/rehearsal.md)
 
 ## Verify locally
 

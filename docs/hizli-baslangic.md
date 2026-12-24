@@ -6,3 +6,5 @@
 4. Dönen pano bağlantısını, iki oturumu, kanıtı, zamanlamayı ve durdurma yolunu kontrol et. Erişim veya araç yoksa Dot eksik adımı ve elle devam yolunu bildirir. Kişisel bilgiler yalnız özel panoda kalır.
 
 Depo kendiliğinden çalışmaz; izinli Dot kurulumu yapabilir. [Ayrıntılı rehber](apply-with-dot.md) · [Gelişmiş takip](scheduled-monitoring.md) · [Kurgusal prova](../examples/rehearsal.md)
+
+Bir oturum devredildiğinde mevcut pano ve zamanlamayı güncellemek için [devir metnini](scheduled-monitoring.md#existing-users-copy-for-a-handoff) kullan. Yalnız kullanıcı onaylı, aynı proje ve role ait doğrulanmış ardıla geçilir; erişim yoksa durum teyitsiz kalır.

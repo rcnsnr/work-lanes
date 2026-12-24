@@ -109,6 +109,16 @@ for link in preview.links:
         errors.append('interactive preview: invalid or nonlocal link')
 if not (root / 'assets/work-lanes-preview.png').is_file():
     errors.append('README preview image missing')
+handoff_contract = (root / 'docs/contract.md').read_text().lower()
+bootstrap = (root / 'docs/setup-prompt.md').read_text().lower()
+migration = (root / 'docs/scheduled-monitoring.md').read_text().lower()
+for label, text in (('contract', handoff_contract), ('bootstrap', bootstrap), ('migration', migration)):
+    for phrase in ('same project and role', 'pending / unverified', 'read back', 'schedule', 'cursor', 'conflict'):
+        if phrase not in text:
+            errors.append(f'handoff {label}: missing {phrase}')
+for phrase in ('verified handoff', 'successor inaccessible', 'wrong project or role', 'delayed old-source event', 'duplicate event', 'readback failure'):
+    if phrase not in rehearsal:
+        errors.append(f'handoff rehearsal: missing {phrase}')
 demo = (root / 'examples/demo.md').read_text().splitlines()
 rows = [line for line in demo if line.startswith('| Sample guide |')]
 if len(rows) != 1 or len(rows[0].split('|')) != 7:

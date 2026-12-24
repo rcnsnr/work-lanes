@@ -18,3 +18,11 @@ Distinguish `sent` from `started`, `committed locally` from `pushed`, and `tests
 4. Write the row, read it back, and verify the value and evidence link. Advance the cursor only after this readback succeeds. On failed or uncertain readback, do not advance it; reconcile on the next pass.
 
 These are instructions for people and assistants, not an automatically enforced transaction or locking system. Read-only monitoring never starts work, grants approval, commits, or pushes. Instructions to another session require any platform approvals in force. Store only information appropriate to the board's access level.
+
+## Session handoff
+
+Lane and role identity stay stable; a source session link can change. Follow only a direct, explicit handoff in the selected old source that the user approved, identifying the successor's full session ID/link and the same project and role. Verify access, identity and that relationship, then read the successor before switching. Do not search unrelated sessions, broaden access, create a second executor or duplicate monitoring. Retain the old link as historical evidence outside the current lane.
+
+If the successor is inaccessible, ambiguous or belongs to another project or role, mark the handoff pending / unverified; preserve the last verified evidence with its source and time, and never present the old source as current. Recheck only within authorized scope; ask once for a clear user decision when necessary. Events from a previous source cannot overwrite the successor's verified result, even when delayed; deduplicate by source and event ID and do not compare unrelated source revisions as if globally ordered.
+
+Update the active pointer and existing schedule's selected source consistently within the authorized scope. Read back the board write and schedule configuration; only after both verify may the cursor/index advance and the handoff be reported complete. These surfaces are not an atomic transaction: if either update or readback fails, mark the handoff pending, keep the cursor unchanged, reconcile by rereading both, and never claim monitoring is current. On conflict, reread the board, source and schedule before retrying. Monitoring remains read-only toward sessions: no work, instruction, approval, commit or push.
